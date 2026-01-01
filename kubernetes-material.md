@@ -1,6 +1,7 @@
 Welcome to the kubernetes-material wiki!
 
 
+
 =======================
 Docker Vs Kubernetes
 =======================
@@ -129,7 +130,7 @@ EKS - Elastic Kubernetes Service
 Note: EKS is not free.
 
 
-EKS Setup : https://github.com/ashokitschool/DevOps-Documents/blob/main/EKS-Setup.md
+EKS Setup : https://github.com/ganeshitschool/DevOps-Documents/blob/main/EKS-Setup.md
 
 ==========================
 Kubernetes Resources
@@ -288,7 +289,7 @@ metadata:
 spec:
   containers:
   - name: javawebappcontainer
-    image: ashokit/javawebapp
+    image: ganeshit/javawebapp
     ports:
     - containerPort: 8080
 ...
@@ -371,7 +372,7 @@ metadata:
 spec:
   containers:
   - name: javawebappcontainer
-    image: ashokit/javawebapp
+    image: ganeshit/javawebapp
     ports:
     - containerPort: 8080
 ---
@@ -413,7 +414,7 @@ K8S Namespaces
 
 => We can create multiple namespaces in k8s cluster
 
-		Ex: ashokit-frontend-ns, ashokit-backend-ns, ashokit-db-ns etc...	
+		Ex: ganeshit-frontend-ns, ganeshit-backend-ns, ganeshit-db-ns etc...	
 
 => Each namespace is isolated with other namespaces.
 
@@ -456,7 +457,7 @@ k8s namespace manifest yml
 apiVersion: v1
 kind: Namespace
 metadata:
- name: ashokit-ns2
+ name: ganeshit-ns2
 ...
 
 $ kubectl apply -f <ns-manifest-yml>
@@ -470,19 +471,19 @@ Namespace + pod + service - manifest
 apiVersion: v1
 kind: Namespace
 metadata:
- name: ashokit-ns3
+ name: ganeshit-ns3
 ---
 apiVersion: v1
 kind: Pod
 metadata:
  name: javawebapppod
- namespace: ashokit-ns3
+ namespace: ganeshit-ns3
  labels:
    app: javawebapp
 spec:
   containers:
   - name: javawebappcontainer
-    image: ashokit/javawebapp
+    image: ganeshit/javawebapp
     ports:
     - containerPort: 8080
 ---
@@ -490,7 +491,7 @@ apiVersion : v1
 kind: Service
 metadata:
  name: javawebsvc
- namespace: ashokit-ns3
+ namespace: ganeshit-ns3
 spec:
  type: NodePort
  selector:
@@ -507,7 +508,7 @@ $ kubectl apply -f <manifest-yml>
 
 $ kubectl get all
 
-$ kubectl get all -n ashokit-ns3
+$ kubectl get all -n ganeshit-ns3
 
 
 ================================================================
@@ -570,7 +571,7 @@ spec:
    spec:
    	containers:
    	- name: javawebappconatiner
-   	  image: ashokit/javawebapp
+   	  image: ganeshit/javawebapp
    	  ports:
    	  	- containerPort: 8080
 ...
@@ -670,7 +671,7 @@ spec:
    spec:
    	containers:
    	- name: javawebappconatiner
-   	  image: ashokit/javawebapp
+   	  image: ganeshit/javawebapp
    	  ports:
    	  	- containerPort: 8080
 ---
@@ -712,9 +713,9 @@ $ kubectl scale deployment javawebdeploy --replicas 3
 Blue - Green Deployment Model
 ==============================
 
-Blue Env Docker image : ashokit/javawebapp
+Blue Env Docker image : ganeshit/javawebapp
 
-Green Env Docker image : ashokit/javawebapp:v2
+Green Env Docker image : ganeshit/javawebapp:v2
 
 ===================
 Working Process
@@ -722,7 +723,7 @@ Working Process
 
 Step-0 : Clone below git repo
 
-URl : https://github.com/ashokitschool/kubernetes_manifest_yml_files.git
+URl : https://github.com/ganeshitschool/kubernetes_manifest_yml_files.git
 
 Step-1 : Navigate into blue-green directory
 
